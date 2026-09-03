@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "local.plaincraftpocketrepose.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PocketReposeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
