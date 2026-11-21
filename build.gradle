@@ -48,6 +48,9 @@ test {
     failOnNoDiscoveredTests = true
     systemProperty 'patch.jar', tasks.remapJar.archiveFile.get().asFile.absolutePath
     systemProperty 'upstream.jar', file('libs/pocket-repose-1.5.4-1.21.1.jar').absolutePath
+    // 测试会直接读取这两个jar，内容变化必须触发重跑，不能只登记不变的路径字符串。
+    inputs.file(tasks.remapJar.archiveFile)
+    inputs.file(file('libs/pocket-repose-1.5.4-1.21.1.jar'))
     testLogging { events 'failed'; exceptionFormat 'full' }
 }
 
