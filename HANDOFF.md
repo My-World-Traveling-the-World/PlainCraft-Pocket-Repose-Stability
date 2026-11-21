@@ -18,7 +18,25 @@
 11项，失败/错误/跳过0，BUILD SUCCESSFUL。
 成品检查读取真实intermediary注入点、调用次数、处理器签名、注册清单和版本限制。
 六项故障策略测试实际触发空区块、坏槽位及下一槽正常读取。
-变异验证与部署回执将在完成后补记，当前尚不视为实机验收。
+以下五组逐组修改生产代码跑完整测试，每组均11项中1失败，非编译失败；
+每组随后 `git checkout -- <file>`，最终恢复构建11项全绿。
+
+| 负控 | 故意改坏 | 实际报错的守卫 |
+| --- | --- | --- |
+| M1 | 生物路径目标改回已删除的scanContainerForSuitcases | mobReturnHasThreeRequiredMappedRedirects |
+| M2 | getChunkNow改回阻塞getChunk | productionChunkAdapterNeverCallsBlockingGetChunk |
+| M3 | null区块直接交给reader | absentChunkDoesNotDereferenceReader |
+| M4 | 坏槽位异常重新抛出 | brokenSlotReportsExactFailureAndFollowingSlotStillWorks |
+| M5 | 上游版本约束改成* | packagedMetadataPinsVerifiedUpstreamAndRegistersBothMixins |
+
+已于10:52替换WAYFARING旧补丁：新件SHA
+`8c5eeec11c1740e4142f0f351186889cbdc252d00912a9886d954093e0f0ea0c`，
+旧件备份SHA `78351f4223435a4e9aa4550a1f91e5d1b34cb92270d273171319caf18ef0b3bf`。
+部署前无Minecraft进程；安装后独立重读SHA，旧件不再启用，533个jar保持。
+主模组SHA不变，未操作配置、存档及跟随更新目录。
+真实Loader0.19.3再次解析、求解786项，和上一轮相比只有本补丁版本变化。
+证据：[docs/compatibility-20261121.json](docs/compatibility-20261121.json)。
+原始日志、五组变异及备份在工作区 `build/pocket-repose-compat-20261121`。
 
 ### 三、我没能验证什么
 
@@ -28,11 +46,12 @@ ASM成品契约不是实际Mixin应用；不能据此宣称整合包全部兼容
 
 ### 四、遗留半截的东西
 
-补丁源码及离线回归已完成；部署、负控记录和客户端验收仍需继续。
+源码、回归、五组负控和部署已完成；客户端主菜单及世界返程验收仍待用户重启。
+本工程origin为本机E盘备份，推送状态以交付时实际结果为准；道路仓沿用远程限制。
 
 ### 五、下一轮先做什么
 
-完成负控和部署后，启动客户端；若有新错误按新的首个异常继续处理。
+重启客户端；若有新错误按新的首个异常继续处理。
 能进主菜单后验证玩家/生物返程及配置、存档、手提箱物品保留。
 
 ### 六、踩到的坑
