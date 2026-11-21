@@ -17,7 +17,12 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modCompileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    modCompileOnly files('libs/pocket-repose-1.3.2-1.21.1.jar')
+    // 注入点必须取自当前实际安装件，旧版编译依赖会掩盖方法已被移除的启动崩溃。
+    modCompileOnly files('libs/pocket-repose-1.5.4-1.21.1.jar')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'org.ow2.asm:asm-tree:9.9.1'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
 
 processResources {
@@ -35,3 +40,15 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
+
+// 常规check必须检查真实上游及重映射成品，避免测试只验证自制夹具而漏掉生产注入失效。
+test {
+    dependsOn remapJar
+    useJUnitPlatform()
+    failOnNoDiscoveredTests = true
+    systemProperty 'patch.jar', tasks.remapJar.archiveFile.get().asFile.absolutePath
+    systemProperty 'upstream.jar', file('libs/pocket-repose-1.5.4-1.21.1.jar').absolutePath
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
+
+apply from: 'gradle/windows-test-classpath.gradle'

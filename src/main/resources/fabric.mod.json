@@ -3,14 +3,14 @@
   "id": "plaincraft-pocket-repose-stability",
   "version": "${version}",
   "name": "PlainCraft Pocket Repose Stability",
-  "description": "Guards generated loot containers and bounds Pocket Repose dropped-suitcase scans to loaded player regions.",
+  "description": "为 Pocket Repose 1.5.4 的按需容器查找提供非阻塞区块读取和异常槽位保护。",
   "authors": ["Plain Craft"],
   "environment": "*",
   "license": "MIT",
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "1.21.1",
-    "pocket-repose": "*"
+    "pocket-repose": "1.5.4-1.21.1"
   },
   "mixins": [
     "plaincraft-pocket-repose-stability.mixins.json"

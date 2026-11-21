@@ -1,0 +1,27 @@
+// Windows Java21按本机代码页读取Gradle参数文件，中文目录须用ASCII URI清单避免找不到测试类。
+if (System.getProperty('os.name').startsWith('Windows') &&
+        !projectDir.absolutePath.chars().allMatch { it < 128 }) {
+    def projectKey = java.security.MessageDigest.getInstance('SHA-256')
+            .digest(projectDir.absolutePath.getBytes('UTF-8')).encodeHex().toString()
+    def cacheDir = new File(gradle.gradleUserHomeDir,
+            "caches/plaincraft-pocket-repose/test-classpath/${projectKey}")
+    if (!cacheDir.absolutePath.chars().allMatch { it < 128 }) {
+        throw new GradleException('测试类路径桥需要ASCII Gradle缓存目录')
+    }
+    def bridge = tasks.register('testClasspathBridge', Jar) {
+        dependsOn tasks.named('testClasses')
+        archiveFileName = 'classpath.jar'
+        destinationDirectory = cacheDir
+        inputs.files(sourceSets.test.runtimeClasspath)
+        doFirst {
+            manifest.attributes('Class-Path': sourceSets.test.runtimeClasspath.files
+                    .collect { it.toURI().toASCIIString() }.join(' '))
+        }
+    }
+    tasks.named('test', Test) {
+        dependsOn bridge
+        classpath = files(bridge.flatMap { it.archiveFile })
+        // JVM借清单加载依赖，增量构建仍必须保留原始依赖输入。
+        inputs.files(sourceSets.test.runtimeClasspath)
+    }
+}
