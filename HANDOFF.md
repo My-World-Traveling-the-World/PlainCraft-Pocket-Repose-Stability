@@ -29,7 +29,7 @@
 | M4 | 坏槽位异常重新抛出 | brokenSlotReportsExactFailureAndFollowingSlotStillWorks |
 | M5 | 上游版本约束改成* | packagedMetadataPinsVerifiedUpstreamAndRegistersBothMixins |
 
-已于10:52替换WAYFARING旧补丁：新件SHA
+已于10:52替换整合包旧补丁：新件SHA
 `8c5eeec11c1740e4142f0f351186889cbdc252d00912a9886d954093e0f0ea0c`，
 旧件备份SHA `78351f4223435a4e9aa4550a1f91e5d1b34cb92270d273171319caf18ef0b3bf`。
 部署前无Minecraft进程；安装后独立重读SHA，旧件不再启用，533个jar保持。
@@ -47,7 +47,7 @@ ASM成品契约不是实际Mixin应用；不能据此宣称整合包全部兼容
 ### 四、遗留半截的东西
 
 源码、回归、五组负控和部署已完成；客户端主菜单及世界返程验收仍待用户重启。
-本工程已推送本机E盘备份origin/main；道路仓沿用远程限制，未重试已拒绝的外部push。
+本工程已完成本地备份归档；道路仓沿用远程限制，未重试已拒绝的外部push。
 测试直接读取的上游/成品jar同时登记为Gradle输入，避免只变jar而测试被判为无需重跑。
 
 ### 五、下一轮先做什么
