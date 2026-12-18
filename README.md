@@ -9,6 +9,8 @@
 ![Environment Both](https://img.shields.io/badge/Environment-Client%20%26%20Server-5B9BD5?style=flat-square)
 ![Java 21+](https://img.shields.io/badge/Java-21%2B-ED8B00?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+[![GitHub Stars](https://img.shields.io/github/stars/My-World-Traveling-the-World/PlainCraft-Pocket-Repose-Stability?style=flat-square)](https://github.com/My-World-Traveling-the-World/PlainCraft-Pocket-Repose-Stability/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/My-World-Traveling-the-World/PlainCraft-Pocket-Repose-Stability?style=flat-square)](https://github.com/My-World-Traveling-the-World/PlainCraft-Pocket-Repose-Stability/issues)
 
 </div>
 
@@ -73,3 +75,12 @@ flowchart TD
 ## 整合包当前状态
 
 - 已切换为 `0.1.3-pocket-repose-1.5.4` 以匹配上游 `1.5.4-1.21.1`；自动化构建与 11 项契约/单测全部通过，交接与实机验收记录详见 [HANDOFF.md](HANDOFF.md)。
+---
+
+## 🧩 云游四海生态
+
+本项目属于 **[云游四海（PlainCraft）](https://github.com/My-World-Traveling-the-World)** Minecraft 1.21.1 Fabric 开源模组生态：
+
+- 🌏 **[云游四海组织主页](https://github.com/My-World-Traveling-the-World)** — 全生态 44 个公开模组/组件索引与世界生成架构总览
+- 🔌 **[PlainCraft-Worldgen-API](https://github.com/My-World-Traveling-the-World/PlainCraft-Worldgen-API)** — 公共世界生成与负载协同前置契约（`roadweaver_api`）
+- 🌊 **[Streams-Reflowing](https://github.com/My-World-Traveling-the-World/Streams-Reflowing)** → 🏯 **[PlainCraft-Great-Wall](https://github.com/My-World-Traveling-the-World/PlainCraft-Great-Wall)** → 🛤️ **[Roadweaver-Remastered](https://github.com/My-World-Traveling-the-World/Roadweaver-Remastered)** — 主世界严格串行生成核心三部曲
